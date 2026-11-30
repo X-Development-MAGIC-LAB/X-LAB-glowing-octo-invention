@@ -26,7 +26,7 @@ To discuss sponsoring the organization or making a donation, please contact the 
 ## Developer Logo
 
 <p align="center">
-  <img src="assets/developer-logo.svg" alt="X Development MAGIC LAB developer logo: black laboratory flask with an X, green liquid, and rising green bubbles" width="220">
+  <img src="https://raw.githubusercontent.com/X-Development-MAGIC-LAB/.github/main/profile/logo.png" alt="X Development MAGIC LAB organization logo" width="220">
 </p>
 
 The developer mark represents the development identity of X Development MAGIC✨️LAB.
