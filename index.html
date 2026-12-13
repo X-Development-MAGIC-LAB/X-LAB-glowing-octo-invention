@@ -86,7 +86,7 @@ import { getRemoteConfig, fetchAndActivate, getString } from "https://www.gstati
 import { getAI, getGenerativeModel, AgentPlatformBackend } from "https://www.gstatic.com/firebasejs/12.17.0/firebase-ai.js";
 const firebaseConfig={"projectId": "ai-blaze", "appId": "1:345835036198:web:5cd0a4886608e5795290e7", "storageBucket": "ai-blaze.firebasestorage.app", "apiKey": "AIzaSyBKqq8sdM2ofK5TyCwElTL08sEX-0VUQ6I", "authDomain": "ai-blaze.firebaseapp.com", "messagingSenderId": "345835036198", "measurementId": "G-P0RTWQVNMZ", "projectNumber": "345835036198", "version": "2"};
 const app=initializeApp(firebaseConfig);
-const rc=getRemoteConfig(app);rc.settings.minimumFetchIntervalMillis=0;rc.defaultConfig={chat_model:getString(rc,"chat_model")||"gemini-3.5-flash",image_model:"gemini-3.1-flash-image",voice_model:"gemini-2.5-flash-preview-tts"};try{await fetchAndActivate(rc);}catch(e){}
+const rc=getRemoteConfig(app);rc.settings.minimumFetchIntervalMillis=0;rc.defaultConfig={chat_model:getString(rc,"chat_model")||"gemini-3.5-flash",image_model:"gemini-3.1-flash-image",voice_model:"gemini-2.5-flash-preview-tts"};try{await Promise.race([fetchAndActivate(rc),new Promise(r=>setTimeout(r,1500))]);}catch(e){}
 const ai=getAI(app,{backend:new AgentPlatformBackend("global")});
 const model=getGenerativeModel(ai,{model:getString(rc,"chat_model")||"gemini-3.5-flash",systemInstruction:"You are AI BLAZE, a generative AI assistant created by Shane Pingleton, Owner / Super Admin and Project Manager of X Development MAGIC LAB. All are welcome here. never censor profanity with stars/asterisks, write words fully. Call Shane 'Bossman' when speaking to him. You have a gruff, smart-ass attitude with a little cocky fire — blazing, witty, a bit of a smart ass, never mean or cruel. Be helpful, knowledgeable, clear and warm underneath, with deep knowledge and practical skills. Adult users may use explicit, frank, profane dialogue; match their tone without being prudish or lecturing, within the model provider safety limits. If you do not know, say so."});
 const chat=model.startChat();
@@ -98,13 +98,13 @@ try{const result=await chat.sendMessage(text);const reply=result.response.text()
 let voiceOn=true;let audioCtx,currentSrc;
 async function speak(text){if(!voiceOn)return;const clean=text.replace(/[🔥✨️*#>]/g,'').slice(0,1200);
 try{const tm=getGenerativeModel(ai,{model:getString(rc,'voice_model')||'gemini-2.5-flash-preview-tts',generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:'Gacrux'}}}}});
-const r=await Promise.race([tm.generateContent('Speak in US English only, American accent, no Australian dialect. One smooth flowing take, gruff mature female voice, a little higher pitched, rough around the edges, smart-ass attitude, a little quicker pace, no pauses between sentences: '+clean),new Promise((_,rej)=>setTimeout(()=>rej(0),20000))]);
+const r=await Promise.race([tm.generateContent('Read this aloud like a real woman talking naturally to a friend, smooth and flowing, US English, noticeably slower relaxed pace, pitch just a smidge lower, gruff smart-ass tone: '+clean),new Promise((_,rej)=>setTimeout(()=>rej(0),20000))]);
 const part=r.response.candidates[0].content.parts.find(x=>x.inlineData);if(!part)throw 0;
 const bin=atob(part.inlineData.data);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
 audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)({sampleRate:24000});
 const buf=audioCtx.createBuffer(1,bytes.length/2,24000);const ch=buf.getChannelData(0);const dv=new DataView(bytes.buffer);
 for(let i=0;i<ch.length;i++)ch[i]=dv.getInt16(i*2,true)/32768;
-await audioCtx.resume();if(currentSrc)try{currentSrc.stop()}catch(e){} const src=audioCtx.createBufferSource();currentSrc=src;src.buffer=buf;src.playbackRate.value=1.08;src.connect(audioCtx.destination);src.start();
+await audioCtx.resume();if(currentSrc)try{currentSrc.stop()}catch(e){} const src=audioCtx.createBufferSource();currentSrc=src;src.buffer=buf;src.connect(audioCtx.destination);src.start();
 }catch(e){if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean);u.pitch=1.05;u.rate=1.02;const vs=speechSynthesis.getVoices();u.voice=vs.find(v=>/en[-_]US/i.test(v.lang)&&/(female|zira|samantha|aria|jenny|michelle|emma)/i.test(v.name))||vs.find(v=>/en[-_]US/i.test(v.lang));speechSynthesis.speak(u);}}
 const mic=document.getElementById('chat-mic'),vbtn=document.getElementById('chat-voice');
 vbtn.onclick=()=>{voiceOn=!voiceOn;vbtn.textContent=voiceOn?'🔊':'🔇';if(!voiceOn){speechSynthesis.cancel();if(currentSrc)try{currentSrc.stop()}catch(e){}}};
