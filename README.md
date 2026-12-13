@@ -49,3 +49,18 @@ X Development MAGIC LAB is a place for a good, positive, honest work environment
 - Keep it positive: no harassment, hateful language, personal attacks, or dishonest behaviour.
 
 If you see behaviour that goes against this code of conduct, please let the project administrators know through the organization's GitHub page so it can be looked into fairly.
+
+
+## AI🔥BLAZE
+
+![X Development MAGIC LAB logo](logo.png) ![AI🔥BLAZE](ai-blaze-logo.webp)
+
+🔥🟧 **AI🔥BLAZE** is a generative AI assistant created by Shane Pingleton. 🟧🔥
+
+- 🌐 **Live:** https://ai-blaze.web.app
+- 💬 **Chat:** powered by Gemini 3.5 Flash
+- 📱 **Native Android app**
+- 🔐 **SecureEncryption**
+- 🚀 **Release v1.1.0**
+
+© AI🔥BLAZE — All rights reserved.
