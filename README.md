@@ -53,6 +53,8 @@ If you see behaviour that goes against this code of conduct, please let the proj
 
 ## AI🔥BLAZE
 
+![X Development MAGIC LAB logo](logo.png) ![AI🔥BLAZE](ai-blaze-logo.webp)
+
 🔥🟧 **AI🔥BLAZE** is a generative AI assistant created by Shane Pingleton. 🟧🔥
 
 - 🌐 **Live:** https://ai-blaze.web.app
