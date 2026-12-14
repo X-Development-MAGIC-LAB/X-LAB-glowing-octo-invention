@@ -1,4 +1,4 @@
-![X Development MAGIC LAB logo](logo.png)
+![X Development MAGIC LAB logo](logo-wide.png)
 
 ## Hi, I'm Shane Pingleton
 
@@ -53,7 +53,7 @@ If you see behaviour that goes against this code of conduct, please let the proj
 
 ## AI🔥BLAZE
 
-![X Development MAGIC LAB logo](logo.png) ![AI🔥BLAZE](ai-blaze-logo.webp)
+
 
 🔥🟧 **AI🔥BLAZE** is a generative AI assistant created by Shane Pingleton. 🟧🔥
 
@@ -63,4 +63,5 @@ If you see behaviour that goes against this code of conduct, please let the proj
 - 🔐 **SecureEncryption**
 - 🚀 **Release v1.1.0**
 
-© AI🔥BLAZE — All rights reserved.
+
+<p align="center">  <img src="ai-blaze-logo.webp" alt="AI🔥BLAZE" /></p>
