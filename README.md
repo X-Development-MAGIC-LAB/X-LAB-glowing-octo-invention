@@ -64,4 +64,4 @@ If you see behaviour that goes against this code of conduct, please let the proj
 - 🚀 **Release v1.1.0**
 
 
-<p align="center">  <img src="ai-blaze-logo.webp" alt="AI🔥BLAZE" /></p>p>
+<p align="center">  <img src="ai-blaze-logo.webp" alt="AI🔥BLAZE" /></p>
