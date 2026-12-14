@@ -5,9 +5,23 @@ import android.os.Bundle
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.webkit.WebChromeClient
+import android.webkit.PermissionRequest
+import android.Manifest
+import android.content.pm.PackageManager
+import androidx.core.app.ActivityCompat
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 
+/**
+ * AI🔥BLAZE — native Android app for X Development MAGIC✨️LAB.
+ *
+ * Owner / Super Admin, and Project Manager: Shane Pingleton (@lead-cmyk)
+ *
+ * Starter app: loads the live AI🔥BLAZE site (https://ai-blaze.web.app)
+ * in a full-screen WebView with back-button navigation. Native features
+ * land here as the project grows.
+ */
 class MainActivity : AppCompatActivity() {
 
     private lateinit var webView: WebView
@@ -21,17 +35,27 @@ class MainActivity : AppCompatActivity() {
             settings.domStorageEnabled = true
             settings.loadWithOverviewMode = true
             settings.useWideViewPort = true
+            settings.mediaPlaybackRequiresUserGesture = false
+            webChromeClient = object : WebChromeClient() {
+                override fun onPermissionRequest(request: PermissionRequest) {
+                    runOnUiThread { request.grant(request.resources) }
+                }
+            }
             webViewClient = object : WebViewClient() {
                 override fun shouldOverrideUrlLoading(
                     view: WebView,
                     request: WebResourceRequest
                 ): Boolean {
+                    // Keep navigation inside the app.
                     view.loadUrl(request.url.toString())
                     return true
                 }
             }
         }
         setContentView(webView)
+        if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+            ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 1)
+        }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
