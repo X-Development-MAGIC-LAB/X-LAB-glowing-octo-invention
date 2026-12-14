@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "345835036198",
+    "project_id": "ai-blaze",
+    "storage_bucket": "ai-blaze.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:345835036198:android:6cc02b8a332ac6ef5290e7",
+        "android_client_info": {
+          "package_name": "X.LAB_1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUHlk6bTwuBaqkOKXgi04tqjDCzbN8EcU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:345835036198:android:c76e3d32e9c41b8e5290e7",
+        "android_client_info": {
+          "package_name": "com.xdevelopmentmagiclab.aiblaze"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAUHlk6bTwuBaqkOKXgi04tqjDCzbN8EcU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
