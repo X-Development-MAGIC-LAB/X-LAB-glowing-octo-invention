@@ -66,7 +66,7 @@
 </head>
 <body>
 <main class="wrap">
-  <img src="ai-blaze-avatar.jpg?v=3" alt="AI BLAZE avatar" style="max-width:220px;width:70%;border-radius:20px;display:block;margin:0 auto 10px"><img class="logo" src="ai-blaze-logo.webp?v=2" alt="AI BLAZE logo" style="max-width:320px;width:90%;border-radius:16px">
+  <img src="ai-blaze-avatar.jpg?v=3" alt="AI BLAZE avatar" style="max-width:220px;width:70%;border-radius:20px;display:block;margin:0 auto 10px"><img class="logo" src="ai-blaze-logo.webp?v=3" alt="AI BLAZE logo" style="max-width:320px;width:90%;border-radius:16px">
   <h1>AI🔥BLAZE</h1>
   <p class="tagline">A project of X Development MAGIC✨️LAB</p>
   <p class="owner"><strong>Shane Pingleton</strong> — Owner / Super Admin, and Project Manager</p>
@@ -95,7 +95,7 @@ const chat=model.startChat({history:saved.slice(-40)});
 function remember(role,text){try{saved.push({role,parts:[{text}]});saved=saved.slice(-60);localStorage.setItem('blaze-history',JSON.stringify(saved))}catch(e){}}
 const log=document.getElementById('chat-log'),input=document.getElementById('chat-input'),send=document.getElementById('chat-send');
 function add(role,text){const d=document.createElement('div');d.style.cssText='padding:10px 14px;border-radius:12px;max-width:88%;white-space:pre-wrap;'+(role==='user'?'align-self:flex-end;background:#3a1602':'align-self:flex-start;background:#241710;border:1px solid var(--border)');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-add('model',"Yo, I'm AI🔥BLAZE 🔥 v19. Ask me anything.");
+add('model',"Yo, I'm AI🔥BLAZE 🔥 v20. Ask me anything.");
 async function ask(){const text=input.value.trim();if(!text)return;input.value='';add('user',text);remember('user',text);const wait=add('model','Blazing... 🔥');send.disabled=true;
 try{const result=await chat.sendMessage(text);const reply=result.response.text();wait.textContent=reply;remember('model',reply);speak(reply);}catch(e){if(/429|Resource exhausted/i.test(e.message||'')){try{wait.textContent='Blazing... 🔥 (busy, retrying)';await new Promise(r=>setTimeout(r,8000));const fb=getGenerativeModel(ai,{model:'gemini-3.1-flash-lite'});const r2=await fb.generateContent(text);const reply=r2.response.text();wait.textContent=reply;speak(reply);}catch(e2){wait.textContent='AI BLAZE hit a snag: '+(e2.message||e2);}}else wait.textContent='AI BLAZE hit a snag: '+(e.message||e);}send.disabled=false;input.focus();}
 let voiceOn=true;let audioCtx,currentSrc;
