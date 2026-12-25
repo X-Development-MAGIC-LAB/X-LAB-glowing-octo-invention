@@ -95,8 +95,17 @@ const chat=model.startChat({history:saved.slice(-40)});
 function remember(role,text){if(!text||!String(text).trim())return;try{saved.push({role,parts:[{text}]});saved=saved.slice(-60);localStorage.setItem('blaze-history',JSON.stringify(saved))}catch(e){}}
 const log=document.getElementById('chat-log'),input=document.getElementById('chat-input'),send=document.getElementById('chat-send');
 function add(role,text){const d=document.createElement('div');d.style.cssText='padding:10px 14px;border-radius:12px;max-width:88%;white-space:pre-wrap;'+(role==='user'?'align-self:flex-end;background:#3a1602':'align-self:flex-start;background:#241710;border:1px solid var(--border)');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d;}
-add('model',"Yo, I'm AI🔥BLAZE 🔥 v21. Ask me anything.");
-async function ask(){const text=input.value.trim();if(!text)return;input.value='';add('user',text);remember('user',text);const wait=add('model','Blazing... 🔥');send.disabled=true;
+add('model',"Yo, I'm AI🔥BLAZE 🔥 v22. Ask me anything.");
+async function ask(){const text=input.value.trim();if(!text)return;input.value='';add('user',text);remember('user',text);
+const B=window.BlazeAndroid;let m;
+if(B&&(m=text.match(/^(?:call|dial)\s+([+0-9][0-9\-\s()]{2,})/i))){B.call(m[1].trim());add('model','Dialing '+m[1].trim()+' for you, Chief 🔥');return;}
+if(B&&(m=text.match(/^(?:text|sms)\s+([+0-9][0-9\-\s()]{2,})(?:\s*[:,-]\s*|\s+say\s+)(.+)/i))){B.text(m[1].trim(),m[2]);add('model','Text ready to '+m[1].trim()+' — you hit send, Chief 🔥');return;}
+if(B&&(m=text.match(/^email\s+(\S+@\S+)(?:\s*[:,-]\s*|\s+say\s+)(.+)/i))){B.email(m[1],'From AI BLAZE',m[2]);add('model','Email ready to '+m[1]+' — you hit send, Chief 🔥');return;}
+if(B&&(m=text.match(/^(?:play|open)\s+(?:on\s+)?spotify\s+(.+)/i))){B.open('https://open.spotify.com/search/'+encodeURIComponent(m[1]));add('model','Opening Spotify for '+m[1]+', Chief 🔥');return;}
+if(B&&(m=text.match(/^(?:play|watch|open)\s+(?:on\s+)?youtube\s+(.+)/i))){B.open('https://www.youtube.com/results?search_query='+encodeURIComponent(m[1]));add('model','Opening YouTube for '+m[1]+', Chief 🔥');return;}
+if(B&&(m=text.match(/^open\s+(https?:\/\/\S+)/i))){B.open(m[1]);add('model','Opening that for you, Chief 🔥');return;}
+if(/^(?:call|dial|text|sms|email)\b/i.test(text)&&!B){add('model','Phone actions need the AI BLAZE app, Chief — in Chrome I can only chat. Give me a number like: call 606-555-1234, or text 606-555-1234: on my way.');return;}
+const wait=add('model','Blazing... 🔥');send.disabled=true;
 try{const result=await chat.sendMessage(text);const reply=result.response.text();wait.textContent=reply;remember('model',reply);speak(reply);}catch(e){if(/429|Resource exhausted/i.test(e.message||'')){try{wait.textContent='Blazing... 🔥 (busy, retrying)';await new Promise(r=>setTimeout(r,8000));const fb=getGenerativeModel(ai,{model:'gemini-3.1-flash-lite'});const r2=await fb.generateContent(text);const reply=r2.response.text();wait.textContent=reply;speak(reply);}catch(e2){wait.textContent='AI BLAZE hit a snag: '+(e2.message||e2);}}else wait.textContent='AI BLAZE hit a snag: '+(e.message||e);}send.disabled=false;input.focus();}
 let voiceOn=true;let audioCtx,currentSrc;
 async function speak(text){if(!voiceOn)return;const clean=text.replace(/[🔥✨️*#>]/g,'').slice(0,1200);
