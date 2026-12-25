@@ -7,6 +7,9 @@ import android.webkit.WebView
 import android.webkit.WebViewClient
 import android.webkit.WebChromeClient
 import android.webkit.PermissionRequest
+import android.webkit.JavascriptInterface
+import android.content.Intent
+import android.net.Uri
 import android.Manifest
 import android.content.pm.PackageManager
 import androidx.core.app.ActivityCompat
@@ -52,6 +55,7 @@ class MainActivity : AppCompatActivity() {
                 }
             }
         }
+        webView.addJavascriptInterface(BlazeBridge(), "BlazeAndroid")
         setContentView(webView)
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
             ActivityCompat.requestPermissions(this, arrayOf(Manifest.permission.RECORD_AUDIO), 1)
@@ -80,6 +84,12 @@ class MainActivity : AppCompatActivity() {
         webView.saveState(outState)
     }
 
+    inner class BlazeBridge {
+        @JavascriptInterface fun call(number: String) { runOnUiThread { startActivity(Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(number)))) } }
+        @JavascriptInterface fun text(number: String, body: String) { runOnUiThread { startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:" + Uri.encode(number))).putExtra("sms_body", body)) } }
+        @JavascriptInterface fun email(to: String, subject: String, body: String) { runOnUiThread { startActivity(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + Uri.encode(to))).putExtra(Intent.EXTRA_SUBJECT, subject).putExtra(Intent.EXTRA_TEXT, body)) } }
+        @JavascriptInterface fun open(url: String) { runOnUiThread { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) } }
+    }
     companion object {
         const val HOME_URL = "https://ai-blaze.web.app"
     }
